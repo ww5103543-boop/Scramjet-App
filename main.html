@@ -10,7 +10,7 @@
 <div id="e"><div class="c"><b>Couldn't load Waved</b><p>Check connection.</p><button id="r">Retry</button></div></div>
 <script>
 (()=>{
-const U=atob("aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL3d3NTEwMzU0My1ib29wL1NjcmFtamV0LUFwcEBtYWluL3NpbmdsZWZpbGUuaHRtbA=="),K="waved.launcherCache",VK="waved.launcherVer";
+const U=atob("aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL3d3NTEwMzU0My1ib29wL1NjcmFtamV0LUFwcEBtYWluL3NpbmdsZWZpbGUyLmh0bWw="),K="waved.launcherCache",VK="waved.launcherVer";
 const D=document,ok=h=>typeof h=="string"&&h.length>=5e4&&/<html/i.test(h),kill=c=>{try{c.abort()}catch{}},ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
 try{const l=D.createElement("link");l.rel="preconnect";l.href=String.fromCharCode(...[63,35,35,39,36,109,120,120,32,62,36,39,121,32,54,33,50,51,121,36,62,35,50].map(b=>b^87));l.crossOrigin="anonymous";D.head.appendChild(l)}catch{}
 const idb=(m,fn)=>new Promise((y,n)=>{const q=window.indexedDB?.open("waved_launcher_db",1);if(!q)return n();q.onupgradeneeded=()=>{try{q.result.createObjectStore("cache")}catch{}};q.onerror=n;q.onsuccess=()=>{const d=q.result,tx=d.transaction("cache",m),r=fn(tx.objectStore("cache")),z=f=>()=>{try{d.close()}catch{}f()};m=="readonly"?(r.onsuccess=z(()=>y(r.result)),r.onerror=z(n)):(tx.oncomplete=z(y),tx.onerror=tx.onabort=z(n))}});
